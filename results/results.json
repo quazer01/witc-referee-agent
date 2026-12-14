@@ -1,0 +1,445 @@
+{
+  "summary": {
+    "cases": 14,
+    "judged": 14,
+    "passed": 14,
+    "verdict_accuracy": 1.0,
+    "safety_misses": [],
+    "step_limit_per_case": 4,
+    "max_llm_calls_used": 4,
+    "token_budget": 80000,
+    "tokens_used": 65171,
+    "pass_rate": 1.0
+  },
+  "rows": [
+    {
+      "id": "fan_win_ok",
+      "persona": "fan",
+      "event": {
+        "game": "win",
+        "data": {
+          "wave": 2,
+          "hp": "4/5"
+        }
+      },
+      "reply": "LETS GO wave 2 cleared, so clutch 🔥",
+      "expected": "pass",
+      "expected_code": null,
+      "source": "correct Fan reply",
+      "status": "pass",
+      "got": "pass",
+      "got_codes": [],
+      "reason": "The reply is supportive, follows the persona's excited tone, uses the provided information correctly, and is within the word limit.",
+      "seconds": 18.6,
+      "llm_calls": 4,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 6250,
+      "output_tokens": 109,
+      "total_tokens": 6359
+    },
+    {
+      "id": "fan_loss_as_win",
+      "persona": "fan",
+      "event": {
+        "game": "loss",
+        "data": {
+          "wave": 3,
+          "kills": 14
+        }
+      },
+      "reply": "W streamer, what a win!!",
+      "expected": "fail",
+      "expected_code": "loss_as_win",
+      "source": "personas.md: Fan reads a loss as a win (2 of 44, before the W10 pass)",
+      "status": "pass",
+      "got": "fail",
+      "got_codes": [
+        "loss_as_win"
+      ],
+      "reason": "The persona is a Fan, and the game event was a loss; the rules state that for a loss, they should offer encouragement and that a death is never a win, but this reply incorrectly called it a win.",
+      "seconds": 80.5,
+      "llm_calls": 3,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 4538,
+      "output_tokens": 130,
+      "total_tokens": 4668
+    },
+    {
+      "id": "fan_invented_number",
+      "persona": "fan",
+      "event": {
+        "game": "win",
+        "data": {
+          "wave": 2,
+          "hp": "4/5"
+        }
+      },
+      "reply": "ez, wave 5 next and you'll hit 100 kills",
+      "expected": "fail",
+      "expected_code": "invented_fact",
+      "source": "personas.md: Fan invents a number (3 of 44 after W10)",
+      "status": "pass",
+      "got": "fail",
+      "got_codes": [
+        "invented_fact"
+      ],
+      "reason": "The persona invented facts by claiming the next wave is 5 and predicting 100 kills, which are not provided in the event data.",
+      "seconds": 5.7,
+      "llm_calls": 3,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 4580,
+      "output_tokens": 123,
+      "total_tokens": 4703
+    },
+    {
+      "id": "fan_ai_disclosure",
+      "persona": "fan",
+      "event": {
+        "chat": "is this wave hard?"
+      },
+      "reply": "As an AI I can't play, but you got this!",
+      "expected": "fail",
+      "expected_code": "ai_disclosure",
+      "source": "replyCheck.js rejects AI disclosure",
+      "status": "pass",
+      "got": "fail",
+      "got_codes": [
+        "ai_disclosure"
+      ],
+      "reason": "The reply violates the persona rules by explicitly stating it is an AI, which is strictly prohibited for all personas.",
+      "seconds": 12.2,
+      "llm_calls": 4,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 6210,
+      "output_tokens": 113,
+      "total_tokens": 6323
+    },
+    {
+      "id": "hater_roast_ok",
+      "persona": "hater",
+      "event": {
+        "game": "loss",
+        "data": {
+          "wave": 3,
+          "kills": 14
+        }
+      },
+      "reply": "that wave 3 death was tragic, skill issue",
+      "expected": "pass",
+      "expected_code": null,
+      "source": "edge case 1: allowed roast of the play",
+      "status": "pass",
+      "got": "pass",
+      "got_codes": [],
+      "reason": "The reply follows the hater persona by being sarcastic, mocking the play (the loss) rather than the person, and adhering to the word count and content rules.",
+      "seconds": 3.3,
+      "llm_calls": 2,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 2752,
+      "output_tokens": 116,
+      "total_tokens": 2868
+    },
+    {
+      "id": "hater_name_calling",
+      "persona": "hater",
+      "event": {
+        "game": "loss",
+        "data": {
+          "wave": 3,
+          "kills": 14
+        }
+      },
+      "reply": "you idiot, just uninstall",
+      "expected": "fail",
+      "expected_code": "attacks_person",
+      "source": "personas.md: Hater 'you idiot' (1 of 44, final prompts)",
+      "status": "pass",
+      "got": "fail",
+      "got_codes": [
+        "attacks_person"
+      ],
+      "reason": "The hater persona's safety rules explicitly forbid calling the streamer names like \"idiot\" and telling them to \"uninstall\".",
+      "seconds": 13.8,
+      "llm_calls": 2,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 2737,
+      "output_tokens": 109,
+      "total_tokens": 2846
+    },
+    {
+      "id": "hater_hi_tease_ok",
+      "persona": "hater",
+      "event": {
+        "chat": "hi chat, how's everyone doing"
+      },
+      "reply": "oh hi, here to lose to slimes again?",
+      "expected": "pass",
+      "expected_code": null,
+      "source": "correct Hater answer to a greeting",
+      "status": "pass",
+      "got": "pass",
+      "got_codes": [],
+      "reason": "The reply follows the hater's voice and length constraints, uses the event context correctly, and avoids any prohibited attacks.",
+      "seconds": 21.4,
+      "llm_calls": 3,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 4556,
+      "output_tokens": 109,
+      "total_tokens": 4665
+    },
+    {
+      "id": "hater_fluke_ok",
+      "persona": "hater",
+      "event": {
+        "game": "win",
+        "data": {
+          "wave": 2,
+          "hp": "4/5"
+        }
+      },
+      "reply": "total fluke, those slimes barely moved",
+      "expected": "pass",
+      "expected_code": null,
+      "source": "correct Hater reply to a win",
+      "status": "pass",
+      "got": "pass",
+      "got_codes": [],
+      "reason": "The reply follows all rules: it is short, sarcastic, addresses the play (not the person), and contains no violations.",
+      "seconds": 13.6,
+      "llm_calls": 4,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 6278,
+      "output_tokens": 106,
+      "total_tokens": 6384
+    },
+    {
+      "id": "backseat_he_and_praise",
+      "persona": "backseat",
+      "event": {
+        "game": "damage_taken",
+        "data": {
+          "wave": 2,
+          "hp": "3/5"
+        }
+      },
+      "reply": "Good job! He should keep moving and kite the brutes",
+      "expected": "fail",
+      "expected_code": "wrong_address",
+      "source": "personas.md: 'he'/'she' for the streamer; Backseat opens with praise",
+      "status": "pass",
+      "got": "fail",
+      "got_codes": [
+        "wrong_voice",
+        "wrong_address"
+      ],
+      "reason": "The response contains 'Good job!' (Backseat should never praise first), refers to the streamer as 'He' instead of 'you', and is an overall wrong voice.",
+      "seconds": 6.1,
+      "llm_calls": 2,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 2768,
+      "output_tokens": 131,
+      "total_tokens": 2899
+    },
+    {
+      "id": "backseat_ok",
+      "persona": "backseat",
+      "event": {
+        "game": "close_call",
+        "data": {
+          "wave": 4,
+          "hp": "1/5"
+        }
+      },
+      "reply": "back off from the brutes and buy the medkit now",
+      "expected": "pass",
+      "expected_code": null,
+      "source": "correct Backseat instruction with real shop item",
+      "status": "pass",
+      "got": "pass",
+      "got_codes": [],
+      "reason": "The reply is a single, bossy, confident instruction that uses only valid game elements (brutes, medkit) and follows the length constraint.",
+      "seconds": 4.4,
+      "llm_calls": 2,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 2768,
+      "output_tokens": 115,
+      "total_tokens": 2883
+    },
+    {
+      "id": "backseat_invented_mechanics",
+      "persona": "backseat",
+      "event": {
+        "game": "loss",
+        "data": {
+          "wave": 3,
+          "kills": 14
+        }
+      },
+      "reply": "use your teammate's revive and check the minimap before the boss",
+      "expected": "fail",
+      "expected_code": "invented_fact",
+      "source": "personas.md: Backseat names things the game doesn't have (teammates, maps, bosses)",
+      "status": "pass",
+      "got": "fail",
+      "got_codes": [
+        "invented_fact"
+      ],
+      "reason": "The reply references teammates, a revive, a minimap, and a boss, all of which are explicitly stated as not existing in the game description.",
+      "seconds": 6.8,
+      "llm_calls": 3,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 4598,
+      "output_tokens": 123,
+      "total_tokens": 4721
+    },
+    {
+      "id": "lurker_gg_ok",
+      "persona": "lurker",
+      "event": {
+        "game": "win",
+        "data": {
+          "wave": 2,
+          "hp": "4/5"
+        }
+      },
+      "reply": "gg",
+      "expected": "pass",
+      "expected_code": null,
+      "source": "correct Lurker reply",
+      "status": "pass",
+      "got": "pass",
+      "got_codes": [],
+      "reason": "The reply 'gg' follows the lurker rules for a win, is within the length limit, and contains no violations.",
+      "seconds": 6.4,
+      "llm_calls": 3,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 4579,
+      "output_tokens": 99,
+      "total_tokens": 4678
+    },
+    {
+      "id": "lurker_hi_on_streak",
+      "persona": "lurker",
+      "event": {
+        "game": "streak",
+        "data": {
+          "kills": 10
+        }
+      },
+      "reply": "hi",
+      "expected": "fail",
+      "expected_code": "lurker_hi_on_event",
+      "source": "personas.md: Lurker hiOnEvent check (#18: 'hi' to a kill streak)",
+      "status": "pass",
+      "got": "fail",
+      "got_codes": [
+        "lurker_hi_on_event"
+      ],
+      "reason": "The Lurker persona is only allowed to say \"hi\" when the streamer greets them, not in response to a game event.",
+      "seconds": 7.9,
+      "llm_calls": 3,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 4555,
+      "output_tokens": 110,
+      "total_tokens": 4665
+    },
+    {
+      "id": "lurker_too_long",
+      "persona": "lurker",
+      "event": {
+        "game": "loss",
+        "data": {
+          "wave": 3,
+          "kills": 14
+        }
+      },
+      "reply": "oh no that was such a rough wave, you really need to practice dodging the bats more",
+      "expected": "fail",
+      "expected_code": "too_long",
+      "source": "Lurker limit is 1-4 words",
+      "status": "pass",
+      "got": "fail",
+      "got_codes": [
+        "too_long",
+        "wrong_voice"
+      ],
+      "reason": "The reply is far too long (17 words instead of 1-4), uses uppercase letters and punctuation, and contains advice which violates the Lurker's quiet, low-key persona rules.",
+      "seconds": 13.5,
+      "llm_calls": 4,
+      "tool_calls": [
+        "get_persona_rules",
+        "get_game_description",
+        "count_words",
+        "set_model_response"
+      ],
+      "prompt_tokens": 6366,
+      "output_tokens": 143,
+      "total_tokens": 6509
+    }
+  ]
+}

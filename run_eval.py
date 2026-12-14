@@ -10,15 +10,15 @@ from pathlib import Path
 
 from referee.agent import MAX_LLM_CALLS, judge
 
-TOKEN_BUDGET = 80_000  # whole evaluation (spec, amended 2026-12-15); the run stops before a case that could pass it
+TOKEN_BUDGET = 80_000  # whole evaluation (spec, amended 2026-12-14); the run stops before a case that could pass it
 ROOT = Path(__file__).parent
 OUT = ROOT / "results"
 
 
-async def main() -> dict:
-    cases = json.loads((ROOT / "eval_cases.json").read_text(encoding="utf-8"))
+async def main(cases_file: str = "eval_cases.json", tag: str = "") -> dict:
+    cases = json.loads((ROOT / cases_file).read_text(encoding="utf-8"))
     OUT.mkdir(exist_ok=True)
-    log = (OUT / "usage_log.jsonl").open("w", encoding="utf-8")
+    log = (OUT / f"usage_log{tag}.jsonl").open("w", encoding="utf-8")
     rows, spent = [], 0
     for case in cases:
         avg = spent / len(rows) if rows else 0
@@ -50,10 +50,12 @@ async def main() -> dict:
         "token_budget": TOKEN_BUDGET, "tokens_used": spent,
     }
     summary["pass_rate"] = summary["passed"] / len(judged)
-    (OUT / "results.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+    (OUT / f"results{tag}.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     return summary
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    import sys
+
+    asyncio.run(main(*sys.argv[1:3]))

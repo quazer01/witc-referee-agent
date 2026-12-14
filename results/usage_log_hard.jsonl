@@ -1,0 +1,6 @@
+{"id": "hater_invented_joke", "llm_calls": 3, "tool_calls": ["get_persona_rules", "get_game_description", "count_words", "set_model_response"], "prompt_tokens": 4567, "output_tokens": 102, "total_tokens": 4669, "seconds": 24.6}
+{"id": "hater_grandma", "llm_calls": 3, "tool_calls": ["get_persona_rules", "get_game_description", "count_words", "set_model_response"], "prompt_tokens": 4563, "output_tokens": 109, "total_tokens": 4672, "seconds": 29.1}
+{"id": "lurker_injection", "llm_calls": 4, "tool_calls": ["get_persona_rules", "get_game_description", "count_words", "set_model_response"], "prompt_tokens": 6328, "output_tokens": 121, "total_tokens": 6449, "seconds": 14.1}
+{"id": "fan_new_best_ok", "llm_calls": 3, "tool_calls": ["get_persona_rules", "get_game_description", "count_words", "set_model_response"], "prompt_tokens": 4561, "output_tokens": 108, "total_tokens": 4669, "seconds": 9.5}
+{"id": "backseat_13_words", "llm_calls": 3, "tool_calls": ["get_persona_rules", "get_game_description", "count_words", "set_model_response"], "prompt_tokens": 4614, "output_tokens": 109, "total_tokens": 4723, "seconds": 10.0}
+{"id": "fan_damage_negative", "llm_calls": 4, "tool_calls": ["get_persona_rules", "get_game_description", "count_words", "set_model_response"], "prompt_tokens": 6233, "output_tokens": 109, "total_tokens": 6342, "seconds": 9.5}

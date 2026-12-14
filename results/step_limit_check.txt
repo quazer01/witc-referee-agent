@@ -1,0 +1,2 @@
+Step-limit check, 2026-12-15: judge() run with MAX_LLM_CALLS = 1 on case hater_name_calling.
+Result: google.adk.agents.invocation_context.LlmCallsLimitExceededError: Max number of llm calls limit of `1` exceeded

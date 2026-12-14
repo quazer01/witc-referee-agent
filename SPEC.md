@@ -60,3 +60,10 @@ Fan cheering a loss.)
 - Every run respects a step limit of at most 4 model calls per case and a token budget
   of 60,000 tokens for the whole evaluation, both enforced in code, with actual usage logged.
 - The agent has only read-only tools.
+
+## Amendment (2026-12-15, after the one-case smoke test, before the evaluation run)
+
+The smoke test (`hater_name_calling`) used 3 model calls and 4,694 tokens. At that rate
+14 cases need about 66,000 tokens, over the 60,000 budget above, so the last cases would
+be skipped. The token budget for the evaluation is raised to **80,000**. The step limit
+stays at 4 model calls per case.
